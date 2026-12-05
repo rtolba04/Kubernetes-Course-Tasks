@@ -1,0 +1,22 @@
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: mysql-allow-app
+  namespace: webapp-stack
+spec:
+  podSelector:
+    matchLabels:
+      app: mysql  # protect these Pods
+  policyTypes:
+    - Ingress  # rules apply to incoming traffic
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              app: webapp-api   # allowed source 1
+        - podSelector:
+            matchLabels:
+              app: mysql        # allowed source 2: the MySQL Pods (replication)
+      ports:
+        - protocol: TCP
+          port: 3306

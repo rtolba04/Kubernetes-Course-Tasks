@@ -1,0 +1,31 @@
+app:
+  replicaCount: 2
+  image:
+    repository: webapp-api
+    tag: task3
+
+mysqlWrite:
+  replicaCount: 1
+  image:
+    repository: webapp-mysql
+    tag: task3
+
+mysqlRead:
+  replicaCount: 2
+  image:
+    repository: webapp-mysql
+    tag: task3
+
+storage:
+  pv:
+    size: 2Gi
+  pvc:
+    size: 2Gi
+
+# Lab passwords (normally kept out of git)
+mysql:
+  auth:
+    rootPassword: rootpass123
+    appUser: webapp
+    appPassword: webapp123
+    replicationPassword: repl123

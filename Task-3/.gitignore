@@ -1,0 +1,7 @@
+# dev-user private key, CSR and certificate: never commit these
+certs/
+*.key
+*.csr
+*.crt
+STEPS.md
+STUDY-NOTES.md
