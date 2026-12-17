@@ -1,0 +1,9 @@
+# private study files
+STEPS.md
+STUDY-NOTES.md
+
+# the GitOps repo is its own Git repository (github.com/<you>/webapp-gitops): do not nest it here
+webapp-gitops/
+
+# output of loop.ps1
+loop.log
